@@ -115,9 +115,12 @@ sup{font-size:.7em; line-height:0}
 .kv + .kv{margin-top:1.75rem}
 .aside{display:block; color:var(--muted); font-size:.92rem}
 
-/* visitor map (only when content.json supplies a provider's embed code) */
-.visitors{max-width:21rem; min-height:2rem}
-.visitors img,.visitors canvas,.visitors iframe{max-width:100%; height:auto; border-radius:6px}
+/* visitor map (only when content.json supplies a provider's embed code). The provider's script may be blocked by
+   the visitor's browser, so the section takes no room until the script has put the map into the page. */
+#visitors:not(:has(.visitors > :not(script))){visibility:hidden; height:0; margin:0; overflow:hidden}
+.visitors{max-width:24rem; overflow:hidden; border-radius:6px}
+.visitors > a{max-width:100%}
+.visitors img,.visitors canvas,.visitors iframe{max-width:100%; height:auto}
 #visitors .hint{margin:.9rem 0 0}
 
 @media (max-width:58rem){
@@ -165,6 +168,7 @@ sup{font-size:.7em; line-height:0}
   <p class="after">I supervised five students at Louisiana State University, from high school through M.S. Every project led to a peer-reviewed paper, a poster, or a science-fair award: two posters presented by undergraduates at IEEE S&amp;P and ACM WiSec, one M.S. co-author on a WiSec paper, and two science-fair prizes.</p></section>
 <section id="service"><h2>Service and awards</h2><dl class="kv"><div><dt>Artifact Evaluation Committee</dt><dd>USENIX Security Symposium</dd></div><div><dt>Journal reviewer</dt><dd>Proc. ACM IMWUT; IEEE Transactions on Information Forensics and Security; ACM Computing Surveys; IEEE Embedded Systems Letters; International Journal of Human–Computer Interaction</dd></div><div><dt>Conference reviewer</dt><dd>ACM CHI; IEEE International Conference on Robotics and Automation (ICRA)</dd></div><div><dt>Outreach</dt><dd>Demos and lectures at LSU camps (REHAMS, XCITE), K-12 schools, and visit days, 2020–2024</dd></div></dl><dl class="kv tight"><div><dt>2021</dt><dd><b>Best Paper Award</b>, IEEE INFOCOM WiSARN Workshop</dd></div><div><dt>2022</dt><dd><b>Gary Marsden Travel Award</b>, ACM UbiComp</dd></div><div><dt>2022</dt><dd><b>Student Travel Grants</b>, IEEE S&amp;P and ACM MobiCom</dd></div></dl></section>
 <section id="education"><h2>Education and experience</h2><dl class="kv tight"><div><dt>2024–present</dt><dd><b>Ph.D., Computer Science and Engineering</b><br>University of Michigan <span class="aside">Expected May 2027. Advisor: Prof. Kang G. Shin.</span></dd></div><div><dt>2019–2024</dt><dd><b>Doctoral studies, Computer Science</b><br>Louisiana State University <span class="aside">Continued at Michigan. Advisor: Prof. Chen Wang.</span></dd></div><div><dt>2017–2019</dt><dd><b>M.E., Electrical Engineering</b><br>Stevens Institute of Technology</dd></div><div><dt>2011–2015</dt><dd><b>B.E., Electrical Engineering</b><br>University of Electronic Science and Technology of China</dd></div><div><dt>2023</dt><dd><b>Machine Learning Research Intern</b><br>Bosch Center for Artificial Intelligence, Pittsburgh <span class="aside">Transformer-based audio classification and diffusion-based audio generation.</span></dd></div></dl></section>
+<section id="visitors"><h2>Visitors</h2><div class="visitors"><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=kNwnfcFaGluucMVNZA3VNIi6yO0UlWwXe84o5ILgqcw&cl=ffffff&w=a" async></script></div><p class="hint">Visitor map by MapMyVisitors. It records the approximate location of each visit.</p></section>
 </main>
 </div>
 </body>
