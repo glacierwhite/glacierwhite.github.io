@@ -164,6 +164,57 @@ sup{font-size:.7em; line-height:0}
   .courses .terms{grid-column:2}
   .kv > div,.kv.tight > div{grid-template-columns:minmax(0,1fr)}
 }
+
+/* shown only on paper: the page's own address, since a printed link cannot be clicked */
+.print-only{display:none}
+
+/* Print. Browsers leave background colours off the paper, so the blue rail would print as white text on white.
+   Here the rail becomes a plain header, the section links and the visitor map are left out, the type is smaller,
+   and no paper, course or table row is split across two sheets. The filled tags and the job-market label ask the
+   browser to keep their colour; if it does not, their border still sets them apart. */
+@media print{
+  @page{margin:.55in .68in}
+  :root{ --bg:#fff; --ink:#000; --muted:#2e3742; --faint:#2e3742; --rule:#b9c1cc; --chip:#fff; --chip-ink:#1a222c;
+    --accent:#00274c; --accent-strong:#00274c; --accent-soft:#fff; --award:#fff; --award-ink:#000;
+    --link-line:#7a8696; color-scheme:light }
+  html{font-size:9.5pt}
+  body{background:#fff; color:#000; line-height:1.46}
+  p,li,dd{orphans:3; widows:3}
+  .skip,.rail nav,.stamp,#visitors{display:none !important}
+  .print-only{display:block}
+  .shell{display:block; min-height:0}
+  .rail{position:static; height:auto; overflow:visible; background:none; color:#000; color-scheme:light; border:0;
+    border-bottom:1.5pt solid var(--blue); padding:0 0 1rem; margin:0 0 1.4rem; display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"photo who contact" "photo pill contact";
+    column-gap:1.2rem; row-gap:.5rem; align-items:center}
+  .avatar,.avatar:not(.empty){grid-area:photo; width:5.6rem; height:5.6rem; margin:0; box-shadow:none;
+    border:1.5pt solid var(--blue)}
+  .rail > div:not(.avatar){grid-area:who; align-self:end}
+  h1{color:var(--blue); margin-bottom:.35rem}
+  .role{color:#1a222c; font-size:.95rem; line-height:1.4}
+  .role b{color:#000}
+  .pill{grid-area:pill; align-self:start; justify-self:start; border:.75pt solid var(--blue);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .contact{grid-area:contact; grid-template-columns:minmax(0,1fr); gap:.3rem; font-size:.9rem}
+  .contact a{color:#000}
+  .contact svg{stroke:var(--blue)}
+  .content{padding:0; max-width:none}
+  .content section + section{margin-top:1.5rem}
+  p,.next li,.kv dd{max-width:none}
+  h2{font-size:1.28rem; margin-bottom:.5rem}
+  h2,h3,.hint,.theme .label{break-after:avoid}
+  .theme,.pub,.courses li,.kv > div{break-inside:avoid}
+  .lede{font-size:1.08rem}
+  .theme{padding:.75rem 0}
+  .year{padding:.7rem 0}
+  .year ol{display:block}
+  .pub + .pub{margin-top:.65rem}
+  .chip{border:.75pt solid #9aa5b3; padding:.3rem .45rem}
+  .chip.flag{border-color:var(--blue); -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .chip.award{border:1pt solid #000; font-weight:700}
+  .courses li{padding:.36rem 0}
+  .kv > div{padding:.4rem 0}
+}
 </style>
 </head>
 <body>
@@ -176,12 +227,12 @@ sup{font-size:.7em; line-height:0}
     <p class="role"><b>Ph.D. Candidate</b>Computer Science and Engineering<br>University of Michigan</p>
   </div>
   <p class="pill">On the job market, 2026–27</p>
-  <ul class="contact"><li><a href="mailto:huanlong@umich.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><span>huanlong@umich.edu</span></a></li><li><a href="LongHuang_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span>Curriculum vitae</span></a></li><li><a href="https://scholar.google.com/citations?user=nVNxcW8AAAAJ&amp;hl=en" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 12v4c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4"/><path d="M21.5 9.5v5"/></svg><span>Google Scholar</span></a></li><li><a href="https://www.linkedin.com/in/long-huang-95a123386/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.75"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>LinkedIn</span></a></li></ul>
+  <ul class="contact"><li><a href="mailto:huanlong@umich.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><span>huanlong@umich.edu</span></a></li><li class="print-only"><a href="https://glacierwhite.github.io/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-3 3.2-3 14.8 0 18M12 3c3 3.2 3 14.8 0 18"/></svg><span>glacierwhite.github.io</span></a></li><li><a href="LongHuang_CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg><span>Curriculum vitae</span></a></li><li><a href="https://scholar.google.com/citations?user=nVNxcW8AAAAJ&amp;hl=en" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5z"/><path d="M6.5 12v4c0 1.2 2.5 2.5 5.5 2.5s5.5-1.3 5.5-2.5v-4"/><path d="M21.5 9.5v5"/></svg><span>Google Scholar</span></a></li><li><a href="https://www.linkedin.com/in/long-huang-95a123386/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.75"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>LinkedIn</span></a></li></ul>
   <nav aria-label="On this page"><ul class="toc"><li><a href="#about">About</a></li><li><a href="#research">Research</a></li><li><a href="#publications">Publications</a></li><li><a href="#teaching">Teaching and mentoring</a></li><li><a href="#service">Service and awards</a></li><li><a href="#education">Education and experience</a></li></ul></nav>
   <p class="stamp">Ann Arbor, Michigan<br>Updated December 2026</p>
 </aside>
 <main id="main" class="content">
-<section id="about"><h2>About</h2><p class="lede">I am a Ph.D. candidate in <a class="ln" href="https://cse.engin.umich.edu/" rel="noopener">Computer Science and Engineering</a> at the University of Michigan, advised by <a class="ln" href="https://web.eecs.umich.edu/~kgshin/" rel="noopener">Prof. Kang G. Shin</a> in the <a class="ln" href="https://rtcl.eecs.umich.edu/" rel="noopener">Real-Time Computing Laboratory</a>. I work on security and privacy for mobile, sensing, and cyber-physical systems.</p><p>Every commodity device provides physical signals that no one intended it to carry. A phone’s speaker shakes its case in a way that depends on the hand holding it. A webcam records the tail of a pen as it writes. A robotic arm moves the way the hand that drives it moves. I turn these signals into replay-resistant authentication, and I find and close the privacy leaks the same signals create, using only the hardware that devices already have.</p><p>This work has produced 14 peer-reviewed papers, nine as first author, at IEEE S&amp;P, ACM CCS, ACM MobiCom, IMWUT, IEEE TMC, and the IEEE Internet of Things Journal. Before Michigan I was a doctoral student at Louisiana State University with <a class="ln" href="https://www.csc.lsu.edu/~chenwang/" rel="noopener">Prof. Chen Wang</a>, and in 2023 I was a machine learning research intern at the <a class="ln" href="https://www.bosch-ai.com/" rel="noopener">Bosch Center for Artificial Intelligence</a>.</p>
+<section id="about"><h2>About</h2><p class="lede">I am a Ph.D. candidate in <a class="ln" href="https://cse.engin.umich.edu/" rel="noopener">Computer Science and Engineering</a> at the University of Michigan, advised by <a class="ln" href="https://web.eecs.umich.edu/~kgshin/" rel="noopener">Prof. Kang G. Shin</a> in the <a class="ln" href="https://rtcl.eecs.umich.edu/" rel="noopener">Real-Time Computing Laboratory</a>. I work on security and privacy for mobile, sensing, and cyber-physical systems.</p><p>Every commodity device provides physical signals that no one intended it to carry. A phone’s speaker shakes its case in a way that depends on the hand holding it. A webcam records the tail of a pen as it writes. A robotic arm moves the way the hand that drives it moves. I turn these signals into replay-resistant authentication, and I find and close the privacy leaks the same signals create, using only the hardware that devices already have.</p><p>This work has produced 14 peer-reviewed papers, nine as first author, at IEEE S&amp;P, ACM CCS, ACM MobiCom, ACM IMWUT (UbiComp), IEEE TMC, and the IEEE Internet of Things Journal. Before Michigan I was a doctoral student at Louisiana State University with <a class="ln" href="https://www.csc.lsu.edu/~chenwang/" rel="noopener">Prof. Chen Wang</a>, and in 2023 I was a machine learning research intern at the <a class="ln" href="https://www.bosch-ai.com/" rel="noopener">Bosch Center for Artificial Intelligence</a>.</p>
   <p>I expect to finish my Ph.D. in May 2027 and am on the job market for positions starting in 2027.</p></section>
 <section id="research"><h2>Research</h2><div class="theme"><p class="label">Authentication</p><h3>Hardware-free biometrics from the gripping hand</h3><p>A user must hold a device to use it, and a grip is a physical system that shapes whatever sound or vibration passes through it. When the verifier chooses which frequencies to probe, a recorded response cannot be reused. PCR-Auth verifies users at 97% accuracy and rejects 100% of replay and synthesis attacks. A follow-up verifies the holder from sounds the phone already plays, such as notification melodies.</p><ul class="chips"><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/9833564" rel="noopener">IEEE S&amp;P 2022</a></li><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/10705898" rel="noopener">IEEE TMC 2024</a></li><li><a class="chip" href="https://dl.acm.org/doi/abs/10.1145/3447993.3483277" rel="noopener">ACM MobiCom 2021</a></li><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/11017602" rel="noopener">IEEE IoT-J 2025</a></li></ul></div><div class="theme"><p class="label">Privacy</p><h3>Micro-signal privacy in video calls and wireless sensing</h3><p>Signals too small to see or hear carry information people do not know they are sharing. HW-Spy reconstructs what a person writes from the movement of the pen’s tail in a webcam view, with up to 84.2% accuracy. A second study shows that the audio channel of a video call reveals where the other participant is, even with the camera off. A third shows that a transmitter can reshape its spectrum so that Wi-Fi sensing systems see what an attacker chooses.</p><ul class="chips"><li><a class="chip" href="https://doi.org/10.1145/3719027.3765109" rel="noopener">ACM CCS 2025</a></li><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/11023324" rel="noopener">IEEE S&amp;P 2025</a></li><li><a class="chip" href="https://ieeexplore.ieee.org/document/11115902" rel="noopener">IEEE DySPAN 2025</a></li></ul></div><div class="theme"><p class="label">Robots and cyber-physical systems</p><h3>Behavior and physics as evidence</h3><p>A credential can be copied, but the behavior and physics behind it are harder to fake. With collaborators at the University of Glasgow, I showed that the joint trajectories of a teleoperated robotic arm carry the operator’s behavioral biometric: 94% operator verification and 95% spoofing rejection, with a Best Paper Award at IEEE INFOCOM WiSARN 2021. The same idea identifies a person from a single footstep heard by a voice assistant’s microphones.</p><ul class="chips"><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/9581318" rel="noopener">IEEE IoT-J 2021</a></li><li><a class="chip" href="https://ieeexplore.ieee.org/abstract/document/9484589" rel="noopener">INFOCOM WiSARN 2021</a></li><li><a class="chip" href="https://dl.acm.org/doi/abs/10.1145/3494963" rel="noopener">ACM IMWUT (UbiComp) 2021</a></li></ul></div><div class="theme"><p class="label">Next</p>
   <h3>Three directions I am building toward</h3><ul class="next"><li>Human-modulated physical-layer biometrics for cyber-physical access, such as vehicles and doors.</li><li>Micro-signal privacy and defenses in real-time communication: video calls, telephony, and AR/VR.</li><li>Security for robots and embodied autonomous systems, from continuous operator verification to physically consistent sensing.</li></ul></div></section>
